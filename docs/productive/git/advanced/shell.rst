@@ -109,6 +109,25 @@ You can also configure this globally with:
 
    $ git config --global delta.side-by-side true
 
+.. versionadded:: 0.24.0
+   `delta 0.24.0 <https://github.com/dandavison/delta/releases/tag/0.24.0>`_
+   transforms the experimental ``delta tui`` into a local code-review tool.
+   Comment threads are appended to lines in a diff or to files, stored in an
+   SQLite database within the Git directory, and can be synchronised with the
+   review comments of a GitHub pull request. A coding agent reads and replies to
+   threads via the ``delta tui threads listen`` function.
+
+   The release also includes ``delta cat`` and ``delta rgi``, an interactive
+   search tool based on :ref:`ripgrep` und `fzf
+   <https://junegunn.github.io/fzf/>`_.
+
+.. versionadded:: 0.25.0
+   `delta 0.25.0 <https://github.com/dandavison/delta/releases/tag/0.25.0>`_
+   highlights differences between ``LF`` and ``CRLF`` line endings, and
+   ``delta`` without any arguments opens the TUI.
+
+.. _ripgrep:
+
 ripgrep
 -------
 
