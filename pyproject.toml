@@ -46,6 +46,7 @@ docs = [
   "sphinx-design",
   "sphinx-inline-tabs",
   "sphinx-lint",
+  "sphinx-llm",
   "sphinx-notfound-page",
   "sphinx-sitemap",
   "sphinxcontrib-svg2pdfconverter",
