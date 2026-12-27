@@ -1,0 +1,41 @@
+name: CodSpeed Benchmarks
+
+on:
+  push:
+    branches: [main]
+    tags: ["*"]
+    paths:
+      - src/**.py
+      - tests/test_bench_*.py
+      - .github/workflows/codspeed.yml
+  pull_request:
+    paths:
+      - src/**.py
+      - tests/test_bench_*.py
+      - .github/workflows/codspeed.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  codspeed:
+    name: Run CodSpeed benchmarks
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: hynek/setup-cached-uv@v2.6.0
+      - name: Run the benchmarks
+        uses: CodSpeedHQ/action@v5.8.3
+        with:
+          mode: simulation
+          run: uvx --with tox-uv tox run -e benchmarks

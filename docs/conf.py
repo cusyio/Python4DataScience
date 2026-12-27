@@ -53,6 +53,7 @@ extensions = [
     # "jupyter_sphinx.execute",
     "nbsphinx",
     "notfound.extension",
+    "pygments_pytest",
     "sphinx.ext.autodoc",
     "sphinx.ext.graphviz",
     "sphinx.ext.intersphinx",
